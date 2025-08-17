@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 1) Brand variables (light as default) */
+:root {
+  --radius: 0.625rem;
+
+  /* Brand colors */
+  --primary: #111827; /* Charcoal Slate */
+  --primary-foreground: #ffffff;
+
+  --secondary: #6b7280; /* Cool Gray */
+  --secondary-foreground: #f5f5f5;
+
+  --accent: #f59e0b; /* Vibrant Amber */
+  --accent-foreground: #111827;
+
+  /* UI */
+  --muted: #112753; /* very light gray for backgrounds */
+  --muted-foreground: #6b7280; /* Cool Gray text */
+
+  --border: #d1d5db; /* light gray border */
+  --input: #e5e7eb;
+  --ring: #f59e0b; /* amber ring/glow */
+  --background: #ffffff;
+  --foreground: #111827; /* main text color */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --destructive: #dc2626; /* destructive can stay red */
+  --chart-1: #f59e0b;
+  --chart-2: #ffb020;
+  --chart-3: #f59e0b;
+  --chart-4: #d97706;
+  --chart-5: #b45309;
+  --sidebar: #111827;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #111827;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f59e0b;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #6b7280;
+  --sidebar-ring: #f59e0b;
+}
+
+/* 2) Dark mode (auto via media) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #111827; /* Charcoal Slate */
+    --primary-foreground: #ffffff;
+
+    --secondary: #6b7280; /* Cool Gray */
+    --secondary-foreground: #f5f5f5;
+
+    --accent: #f59e0b; /* Vibrant Amber */
+    --accent-foreground: #111827;
+
+    /* UI */
+    --muted: #f3f4f6; /* very light gray for backgrounds */
+    --muted-foreground: #6b7280; /* Cool Gray text */
+
+    --border: #d1d5db; /* light gray border */
+    --input: #e5e7eb;
+    --ring: #f59e0b; /* amber ring/glow */
+    --background: #ffffff;
+    --foreground: #111827; /* main text color */
+  }
+}
+
+/* 3) Optional: class-based override (manual toggle wins over media) */
+.dark {
+  --background: #111827; /* dark charcoal */
+  --foreground: #f5f5f5; /* light gray text */
+
+  --primary: #e9a125;
+  --primary-foreground: #111827;
+
+  --secondary: #6b7280;
+  --secondary-foreground: #f5f5f5;
+
+  --accent: #f59e0b;
+  --accent-foreground: #111827;
+
+  --muted: #1f1f1f;
+  --muted-foreground: #9ca3af;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #f59e0b;
+
+  --card: #1f1f1f;
+  --card-foreground: #f5f5f5;
+  --popover: #1f1f1f;
+  --popover-foreground: #f5f5f5;
+}
+
+/* 4) Tailwind v4 tokens (keep @theme inline selector-free) */
+@theme inline {
+  --font-heading: var(--font-heading), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* fonts (optional: if you set these via next/font) */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-destructive: var(--destructive);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* 5) Base element styling */
+
+body {
+  font-family: var(--font-body), system-ui, -apple-system, Segoe UI, Roboto,
+    Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.accent {
+  font-family: var(--font-heading), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Helpful defaults */
+* {
+  border-color: var(--border);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+.animate-shine {
+  animation: shine 5s linear infinite;
+}
